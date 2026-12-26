@@ -10,5 +10,8 @@
   "features": {
     "delta-operation-counts": "Add a small non-mutating Delta helper counting operations by type, including an empty delta and mixed operations. Keep the serialized format identical.",
     "delta-touched-roots": "Expose the distinct top-level properties affected by operations using the existing path parser. Cover root arrays and escaping."
+  },
+  "existing_drafts": {
+    "14": "cf01f553415566f2ab21806be33d0902020d5f27"
   }
 }
