@@ -631,6 +631,14 @@ class Delta(dict[str, Any]):
         return self["operations"]  # type: ignore[no-any-return]
 
     @property
+    def operation_counts(self) -> dict[str, int]:
+        """Counts of operations grouped by operation type."""
+        counts: dict[str, int] = {}
+        for op in self.operations:
+            counts[op.op] = counts.get(op.op, 0) + 1
+        return counts
+
+    @property
     def is_reversible(self) -> bool:
         """``True`` if all ``replace``/``remove`` include ``oldValue`` and all ``copy`` include ``value``."""
         return all(
