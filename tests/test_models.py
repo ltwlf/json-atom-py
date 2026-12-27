@@ -459,6 +459,33 @@ class TestDelta:
         })
         assert delta.is_empty is False
 
+    def test_operation_counts_empty(self) -> None:
+        delta = Delta.create()
+        serialized = json.dumps(delta)
+
+        assert delta.operation_counts == {}
+        assert json.dumps(delta) == serialized
+
+    def test_operation_counts_mixed(self) -> None:
+        delta = Delta.create(
+            Operation.add("$.a", 1),
+            Operation.add("$.b", 2),
+            Operation.remove("$.c"),
+            Operation.replace("$.d", 3),
+            Operation.move("$.e", "$.f"),
+            Operation.copy_op("$.g", "$.h"),
+        )
+        serialized = json.dumps(delta)
+
+        assert delta.operation_counts == {
+            "add": 2,
+            "remove": 1,
+            "replace": 1,
+            "move": 1,
+            "copy": 1,
+        }
+        assert json.dumps(delta) == serialized
+
     def test_is_reversible_true(self) -> None:
         delta = Delta({
             "format": "json-atom",
