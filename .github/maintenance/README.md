@@ -66,3 +66,14 @@ the PR. Major changes, workflow edits and incompatible cases remain manual.
 Check Actions warnings for deferred items. A 30-day artifact records a digest
 of the item revision and the decision, without conversation content.
 No approvals, merges, releases or issue closure are performed by this workflow.
+
+## Python development patches
+
+Every two hours, PYTHON_DEV_AUTOMERGE=true permits one squash merge from
+a signed same-repository Dependabot uv commit directly on current main.
+Only increasing patch versions of existing approved dev tools are eligible.
+A two-part lower bound counts as patch zero. There is no tracked lockfile.
+Require both Python CI jobs, a green rollup and no open review threads.
+Hold labels include hold, human-only, no-ai and no-automerge. Major,
+minor, workflow and runtime changes stay manual. Manual runs preview
+decisions without writing. Set PYTHON_DEV_AUTOMERGE=false to suspend.

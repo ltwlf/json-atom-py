@@ -1,0 +1,28 @@
+name: Python development patches
+on:
+  schedule:
+    - cron: '27 */2 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency: python-dev-patches
+jobs:
+  reconcile:
+    if: github.repository == 'ltwlf/json-atom-py' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      statuses: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/maintenance
+      - run: python3 -B -m unittest discover -s .github/maintenance -p test_dev_merge.py
+      - run: python3 -I .github/maintenance/dev_merge.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name == 'schedule' && vars.PYTHON_DEV_AUTOMERGE == 'true' }}
